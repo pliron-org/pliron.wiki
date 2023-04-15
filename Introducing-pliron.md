@@ -6,7 +6,7 @@ written C++ code, initially working on the GCC compiler, and then
 mostly LLVM. A few years back I worked on an [interpreter](interpreter)
 (for a DSL) written in OCaml and went on to write a
 [compiler](https://github.com/Zilliqa/scilla-compiler) for the same
-language in OCaml, targetting LLVM. More recently, as part of my day
+language in OCaml, targeting LLVM. More recently, as part of my day
 job, I'm now working on a [compiler](https://github.com/FuelLabs/sway)
 for the Sway language, written in Rust.
 
@@ -56,7 +56,7 @@ MLIR's C bindings. Melior uses `unsafe` Rust.
 In the following discussion, the terms "operation" and "instruction"
 are mostly used interchangeably. Traditional LLVM compilers use the
 term "instruction" while MLIR uses "operation" (but with more
-generalized semantics).
+generalised semantics).
 
 The article assumes that the reader is reasonably aware of the
 basic design ideas of MLIR and uses terms with that assumption.
@@ -242,7 +242,7 @@ of vtables to keep track of trait objects.
 ## What next?
 At its current state, `pliron` only demonstrates that it is possible
 (and practical) to write an MLIR-like extensible compiler in Rust.
-There is plenty of work left to do to make the project adaptible.
+There is plenty of work left to do to make the project adaptable.
 
 1. Add more `Operation`s, `Type`s, `Attribute`s and `Interface`s.
 At least the `builtin` and `llvm` dialects (from MLIR) must be
