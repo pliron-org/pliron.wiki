@@ -187,8 +187,8 @@ container for operation/instruction data (results, attributes and
 operands). Specific `Op`s (opcode) are light wrappers around an
 `Operation`. 
 
-`abstraps` implements this a little differently by
-the way of an `intrinsic` trait object contained in the `Operation`.
+`abstraps` implements this a little differently by way of an
+`intrinsic` trait object contained in the `Operation`.
 
 `pliron` is more similar to MLIR. An [Op](https://github.com/vaivaswatha/pliron/blob/5c3590dd3cd70a20537e38978b1bcb100438d92c/src/op.rs)
 trait object is a thin wrapper around a `Ptr<Operation>` and
