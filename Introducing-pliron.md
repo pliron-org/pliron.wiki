@@ -150,9 +150,8 @@ first-class support for [def-use chains](https://github.com/vaivaswatha/pliron/b
 ## The Type System
 The `sway` compiler and `cranelift`, similar to LLVM, provides
 a rich, but non-extensible set of pre-defined types. A type system
-does not seem to be part of the [core ir](https://github.com/femtomc/abstraps/blob/df66ec4950af781acfaf1e69ab7f4095a268be33/src/core/ir.rs) of `abstraps`, but instead has dialect specific types named
-[lattice](https://github.com/femtomc/abstraps/blob/df66ec4950af781acfaf1e69ab7f4095a268be33/src/dialects/builtin/lattice.rs). These are used by the abstract interpreter that is
-part of `abstraps`.
+does not seem to be part of the [core ir](https://github.com/femtomc/abstraps/blob/df66ec4950af781acfaf1e69ab7f4095a268be33/src/core/ir.rs) of `abstraps`, but instead has dialect specific types, referred to as
+[lattice](https://github.com/femtomc/abstraps/blob/df66ec4950af781acfaf1e69ab7f4095a268be33/src/dialects/builtin/lattice.rs). These are used by the abstract interpreter that is part of `abstraps`.
 
 `pliron`'s type system is modelled based on that of [MLIR](https://github.com/femtomc/abstraps/blob/df66ec4950af781acfaf1e69ab7f4095a268be33/src/dialects/builtin/lattice.rs)'s and allows extending the type system
 to allow any arbitrary abstraction as a type.
