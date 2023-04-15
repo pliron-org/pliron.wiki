@@ -1,3 +1,7 @@
 [Home](Home)
 
-[Blog Articles](#blog-articles)
+<details>
+<summary>Blog Articles</summary>
+
+* [Introducing `pliron`](Introducing-pliron)
+</details>
