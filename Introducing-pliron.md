@@ -68,8 +68,9 @@ it, with each entities referring to others. Rust's borrowing rules
 make it difficult to traverse and transform the program if it
 were to be represented directly with Rust references.
 
-`abstraps` uses a type wrapper around `usize` to represent variables
-(`Var`) in the program. `Operation`s in `abstraps`, like in LLVM,
+`abstraps` uses a type wrapper around `usize` to represent
+[Var]s(https://github.com/femtomc/abstraps/blob/df66ec4950af781acfaf1e69ab7f4095a268be33/src/core/ir.rs)
+in the program. `Operation`s in `abstraps`, like in LLVM,
 produce a single result, and the integer associated with that
 operation result also represents the operation itself. At the region
 level, a [map](https://github.com/femtomc/abstraps/blob/df66ec4950af781acfaf1e69ab7f4095a268be33/src/core/region.rs)
