@@ -139,10 +139,10 @@ that of another value. Lookups always go down the alias chain
 is provided by the [Data Flow Graph](https://github.com/bytecodealliance/wasmtime/blob/cc1c14ac913be13329e5cfc91c33e053ab722132/cranelift/codegen/src/ir/dfg.rs) data-structure.
 
 The `sway` compiler provides a `replace_all_uses_with` functionality
-that takes as input, a map from original value to the replacement
-value, and does all replacements with one traversal of the function.
-There is no real def-use information available. `abstraps` does not
-yet implement any functionality to def-use information.
+that takes as input, a map from original values to the replacement
+values, and does all replacements with one traversal of the function.
+There is no real def-use information available. `abstraps` does not,
+yet, implement any functionality related to def-use information.
 
 `pliron`, similar to LLVM (and consequently MLIR), provides
 first-class support for [def-use chains](https://github.com/vaivaswatha/pliron/blob/5c3590dd3cd70a20537e38978b1bcb100438d92c/src/use_def_lists.rs).
