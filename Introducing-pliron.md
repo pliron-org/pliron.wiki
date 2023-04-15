@@ -8,7 +8,7 @@ mostly LLVM. A few years back I worked on an [interpreter](interpreter)
 [compiler](https://github.com/Zilliqa/scilla-compiler) for the same
 language in OCaml, targetting LLVM. More recently, as part of my day
 job, I'm now working on a [compiler](https://github.com/FuelLabs/sway)
-written in Rust for a DSL.
+for the Sway language, written in Rust.
 
 With that background, a few months back, as a personal project,
 I ventured to start writing an extensible compiler framework in Rust.
