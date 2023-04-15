@@ -184,7 +184,7 @@ those of LLVM, i.e., a closed set and not extensible.
 and [pliron](https://github.com/vaivaswatha/pliron/blob/5c3590dd3cd70a20537e38978b1bcb100438d92c/src/operation.rs)
 both have an MLIR like `Operation`, which is a general
 container for operation/instruction data (results, attributes and
-operands). Specific `Op` (opcode) are light wrappers around an
+operands). Specific `Op`s (opcode) are light wrappers around an
 `Operation`. 
 
 `abstraps` implements this a little differently by
