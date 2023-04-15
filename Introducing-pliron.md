@@ -103,11 +103,12 @@ type-safe "dereferencing" of `Ptr` objects are automatically provided.
 entities and clearing references from other external entities,
 provided that the trait methods are correctly implemented.
 
-Entities stored in the arena are wrapped with `RefCell`,
+Entities stored in the arena are wrapped with 
+[RefCell](https://doc.rust-lang.org/std/cell/index.html)
 allowing safe mutation of individual entities.
 
 ## Representing Lists
-Most non-Rust compilers implement sequences of instructions(operations)
+Most non-Rust compilers implement sequences of instructions (operations)
 in a basic block, or the sequence of basic blocks
 in a function (region in general) as linked lists. The `sway`
 compiler and `abstraps` both simply use `Vec` instead. This is quite
