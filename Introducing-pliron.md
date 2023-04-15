@@ -125,7 +125,7 @@ entity, and currently used for operations and basic blocks.
 Given a value definition (block argument, operation result), what
 are its uses? This is a fundamental query used by many compiler
 transformations and analyses. This information is part of a 
-data-structure called def-use chains. Traditional compiler computed
+data-structure called def-use chains. Traditional compilers computed
 this on-demand using data-flow analyses. Modern SSA compilers like
 LLVM store always-available and always-valid def-use info as part of
 the IR itself.
