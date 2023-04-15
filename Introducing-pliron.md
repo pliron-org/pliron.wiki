@@ -249,7 +249,7 @@ implemented to demonstrate compiling into LLVM.
 2. A parser that can parse whatever is printed by the
 `DisplayWithContext` trait. This might need more standardisation of
 the printing process.
-3. Integrate suitable [APInt](https://github.com/vaivaswatha/pliron/issues/1) and [APFloat] libraries for numeric constants.
+3. Integrate suitable [APInt](https://github.com/vaivaswatha/pliron/issues/1) and `APFloat` libraries for numeric constants.
 4. More user-friendly APIs, such as a builder for the IR. Also fix
 existing APIs, such as remove / refactor `pub` where not required
 etc.
