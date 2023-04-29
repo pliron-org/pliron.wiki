@@ -94,7 +94,7 @@ to the `sway` compiler , a `Context` data structure holds all arenas.
 The similarity ends there though.
 
 Type safe arena indices are implemented using
-[Ptr<T: ArenaObj>](https://github.com/vaivaswatha/pliron/blob/5c3590dd3cd70a20537e38978b1bcb100438d92c/src/context.rs).
+[Ptr<T: ArenaObj>](https://github.com/vaivaswatha/pliron/blob/master/src/context.rs).
 These `Ptr` objects are light-weight and hence `Copy`able. An entity
 needs to implement the `ArenaObj` trait, which essentially provides
 a mechanism to get the specific arena from `Context`. Thereafter,
@@ -117,7 +117,7 @@ and deleting any instruction or basic block, with just a reference
 to that instruction or block. `cranelift` on the other hand
 implements [Layout](https://github.com/bytecodealliance/wasmtime/blob/cc1c14ac913be13329e5cfc91c33e053ab722132/cranelift/codegen/src/ir/layout.rs), which implements linked-list operations for both
 basic blocks and instructions. `pliron` also implements a linked
-list via the [LinkedList](https://github.com/vaivaswatha/pliron/blob/5c3590dd3cd70a20537e38978b1bcb100438d92c/src/linked_list.rs)
+list via the [LinkedList](https://github.com/vaivaswatha/pliron/blob/bc0eb57f39273ac1ea3cac03de941de80f6f137c/src/linked_list.rs)
 trait, which provides a common linked list implementation for any `ArenaObj`
 entity, and currently used for operations and basic blocks.
 
@@ -145,7 +145,7 @@ There is no real def-use information available. `abstraps` does not,
 yet, implement any functionality related to def-use information.
 
 `pliron`, similar to LLVM (and consequently MLIR), provides
-first-class support for [def-use chains](https://github.com/vaivaswatha/pliron/blob/5c3590dd3cd70a20537e38978b1bcb100438d92c/src/use_def_lists.rs).
+first-class support for [def-use chains](https://github.com/vaivaswatha/pliron/blob/bc0eb57f39273ac1ea3cac03de941de80f6f137c/src/use_def_lists.rs).
 
 ## The Type System
 The `sway` compiler and `cranelift`, similar to LLVM, provides
