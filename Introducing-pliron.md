@@ -94,7 +94,7 @@ to the `sway` compiler , a `Context` data structure holds all arenas.
 The similarity ends there though.
 
 Type safe arena indices are implemented using
-[Ptr<T: ArenaObj>](https://github.com/vaivaswatha/pliron/blob/master/src/context.rs).
+[Ptr<T: ArenaObj>](https://github.com/vaivaswatha/pliron/blob/bc0eb57f39273ac1ea3cac03de941de80f6f137c/src/context.rs).
 These `Ptr` objects are light-weight and hence `Copy`able. An entity
 needs to implement the `ArenaObj` trait, which essentially provides
 a mechanism to get the specific arena from `Context`. Thereafter,
@@ -157,12 +157,12 @@ does not seem to be part of the [core ir](https://github.com/femtomc/abstraps/bl
 to allow any arbitrary abstraction as a type.
 
 Any Rust type can be a type in the `pliron` infrastructure by
-implementing the [Type](https://github.com/vaivaswatha/pliron/blob/5c3590dd3cd70a20537e38978b1bcb100438d92c/src/type.rs) trait.
+implementing the [Type](https://github.com/vaivaswatha/pliron/blob/bc0eb57f39273ac1ea3cac03de941de80f6f137c/src/type.rs) trait.
 Also similar to MLIR's types, `pliron`'s types are
-[uniqued](https://github.com/vaivaswatha/pliron/blob/5c3590dd3cd70a20537e38978b1bcb100438d92c/src/storage_uniquer.rs).
+[uniqued](https://github.com/vaivaswatha/pliron/blob/bc0eb57f39273ac1ea3cac03de941de80f6f137c/src/storage_uniquer.rs).
 
 It may help the reader visualise this better by referring to the
-definitions of some [builtin types](https://github.com/vaivaswatha/pliron/blob/5c3590dd3cd70a20537e38978b1bcb100438d92c/src/dialects/builtin/types.rs).
+definitions of some [builtin types](https://github.com/vaivaswatha/pliron/blob/bc0eb57f39273ac1ea3cac03de941de80f6f137c/src/dialects/builtin/types.rs).
 There is nothing special about these builtin
 types, except that they are part of a dialect named `builtin`.
 Types implement `ArenaObj` and are thus referred to using
@@ -171,7 +171,7 @@ Types implement `ArenaObj` and are thus referred to using
 Types are immutable once constructed (and hence can be uniqued).
 The exception is when types are not finalised on creation. All types
 must be finalised before they are used (or else, the verifier will fail). This allows building recursive types. See the
-[StructType](https://github.com/vaivaswatha/pliron/blob/5c3590dd3cd70a20537e38978b1bcb100438d92c/src/dialects/llvm/types.rs) in the `llvm` dialect, which allows building types such as
+[StructType](https://github.com/vaivaswatha/pliron/blob/bc0eb57f39273ac1ea3cac03de941de80f6f137c/src/dialects/llvm/types.rs) in the `llvm` dialect, which allows building types such as
 `LinkedList { data: i64, next: llvm.ptr<LinkedList>, }`.
 
 Type objects (i.e, objects implementing the `Type` trait) can be
@@ -181,7 +181,7 @@ downcasted to a reference to their concrete Rust types.
 `cranelift` and the `sway` compiler's instructions are similar to
 those of LLVM, i.e., a closed set and not extensible.
 [abstraps](https://github.com/femtomc/abstraps/blob/df66ec4950af781acfaf1e69ab7f4095a268be33/src/core/ir.rs)
-and [pliron](https://github.com/vaivaswatha/pliron/blob/5c3590dd3cd70a20537e38978b1bcb100438d92c/src/operation.rs)
+and [pliron](https://github.com/vaivaswatha/pliron/blob/bc0eb57f39273ac1ea3cac03de941de80f6f137c/src/operation.rs)
 both have an MLIR like `Operation`, which is a general
 container for operation/instruction data (results, attributes and
 operands). Specific `Op`s (opcode) are light wrappers around an
@@ -190,7 +190,7 @@ operands). Specific `Op`s (opcode) are light wrappers around an
 `abstraps` implements this a little differently by having an
 `intrinsic` trait object contained in the `Operation`.
 
-`pliron` is more similar to MLIR. An [Op](https://github.com/vaivaswatha/pliron/blob/5c3590dd3cd70a20537e38978b1bcb100438d92c/src/op.rs)
+`pliron` is more similar to MLIR. An [Op](https://github.com/vaivaswatha/pliron/blob/bc0eb57f39273ac1ea3cac03de941de80f6f137c/src/op.rs)
 trait object is a thin wrapper around a `Ptr<Operation>` and
 provides opcode specific API on the `Operation`. 
 
