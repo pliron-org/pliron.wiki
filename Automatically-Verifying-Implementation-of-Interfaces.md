@@ -1,0 +1,112 @@
+# Automatically Verifying Implementation of Interfaces
+
+`pliron` is an extensible IR framework. This means that the framework does
+not restrict the kind of Operations (Ops / Opcodes), Attributes or Types that can be
+represented in or part of the IR. Each of these have their own semantics.
+
+For sanity to prevail, to not have to specify analyses and transformations details
+for each of these individually, common behaviour can be grouped into an Interface.
+MLIR uses [Interface](https://mlir.llvm.org/docs/Interfaces/)s and
+[Trait](https://mlir.llvm.org/docs/Traits/)s to achieve this. There is some
+[difference](https://mlir.llvm.org/getting_started/Faq/#what-is-the-difference-between-traits-and-interfaces) between the two.
+
+In `pliron`, we use rust `trait`s to model this common behaviour, with
+conversion from a base [&dyn Op](https://github.com/vaivaswatha/pliron/blob/8be9bdde9678c6e34f9c9d2ed398bae3bd8cd125/src/op.rs#L88) to an interface
+(`dyn`) object achieved using the
+[intertrait](https://docs.rs/intertrait/latest/intertrait/) crate. As an example,
+here's an Interface for `Op`s that always have exactly one region: 
+
+<details>
+<summary>
+
+the [OneRegionInterface](https://github.com/vaivaswatha/pliron/blob/8be9bdde9678c6e34f9c9d2ed398bae3bd8cd125/src/dialects/builtin/op_interfaces.rs#L53).
+
+</summary>
+
+```rust
+pub trait OneRegionInterface: Op {
+    fn get_region(&self, ctx: &Context) -> Ptr<Region> {
+        self.get_operation()
+            .deref(ctx)
+            .get_region(0)
+            .expect("Expected OneRegion Op to contain a region")
+    }
+
+    /// Checks that the operation has exactly one region.
+    fn verify(op: &dyn Op, ctx: &Context) -> Result<(), CompilerError>
+    where
+        Self: Sized,
+    {
+        let self_op = op.get_operation().deref(ctx);
+        if self_op.regions.len() != 1 {
+            return Err(CompilerError::VerificationError {
+                msg: format!(
+                    "Op {} must have single region.",
+                    op.get_opid().with_ctx(ctx)
+                ),
+            });
+        }
+        Ok(())
+    }
+}
+```
+</details>
+
+## Verifying Interfaces
+An Op implementing an interface must satisfy certain constraints defined by
+the interface itself. While an Op's verifier can manually call the verifier
+for each interface that it implements, it is certainly more convenient and
+safer to have that be automatic.
+
+MLIR achieves automatic verification of an Op's interfaces and traits via
+variadic magic.
+
+```c++
+template <typename ConcreteType, template <typename T> class... Traits>
+class Op : public OpState, public Traits<ConcreteType>... {
+  ...
+  /// Implementation of `VerifyInvariantsFn` OperationName hook.
+  static LogicalResult verifyInvariants(Operation *op) {
+    static_assert(hasNoDataMembers(),
+                  "Op class shouldn't define new data members");
+    return failure(
+        failed(op_definition_impl::verifyTraits<Traits<ConcreteType>...>(op)) ||
+        failed(cast<ConcreteType>(op).verify()));
+  }
+  ...
+}
+```
+
+Every trait or interface that an Op implements is listed as a type parameter
+during the class definition of that Op. A behaviour different from the interface's
+default definition will be overridden in the class definition. A minor downside to
+this approach is that, implementing a new interface for an Op requires changes to
+the Op's definition. This is especially a problem when the interface is defined
+in client code (i.e., not part of the library in which the Op is defined).
+
+Figuring out how to get automatic verification of interfaces took me sometime.
+In short, we need to generate, at compile time, a function that has calls to
+every interface implemented by an Op. A less desirable, but
+[simpler solution](https://www.reddit.com/r/rust/comments/13um4gn/comment/jmb0c4g/?utm_source=share&utm_medium=web2x&context=3)
+was to have the definition of an Op explicitly list the interfaces that it
+implements. While this has the same downside as MLIR's solution, there is also
+the possibility that a user implements an interface but forgets to add it
+to this list.
+
+My solution involves using the [linkme](https://docs.rs/linkme/latest/linkme/) crate.
+The library allows us to declare a static array `distributed_slice` of const
+expressions, whose contents can be any static value of that type, marked by a
+provided macro. Every marked element is finally linked into one `distributed_slice`.
+
+The solution is to declare one `distributed_slice` for each declared `Op`, and then,
+for every Interface `Intrf` that it implements, `Intrf`'s `verify` method to be
+a part of this `distributed_slice`. At the time of actual verification, the slice
+will be traversed and each element called. All of this is simplified with wrapper
+macros for declaring an `Op` and for an `Op` to implement an interface. If you're
+a keen reader and want to see the actual code, it's [here](https://github.com/vaivaswatha/pliron/commit/f171ea0559d731de8f1e570c4637c45197a67cde).
+
+This solution also does not limit the user from implementing his own interface
+for an externally defined `Op`, or for implementing an externally defined interface
+for his `Op`. The only restriction is that both the `Op` and the interface cannot
+be externally defined, and this comes directly from Rust's restriction on either
+a trait or a type that implements the trait to be in the current crate.
