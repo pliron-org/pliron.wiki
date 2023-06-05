@@ -2,7 +2,7 @@
 
 `pliron` is an extensible IR framework. This means that the framework does
 not restrict the kind of Operations (Ops / Opcodes), Attributes or Types that can be
-represented in or part of the IR. Each of these have their own semantics.
+represented in or is part of the IR. Each of these have their own semantics.
 
 For sanity to prevail, to not have to specify analyses and transformations details
 for each of these individually, common behaviour can be grouped into an Interface.
