@@ -59,7 +59,7 @@ for each interface that it implements, it is certainly more convenient and
 safer to have that be automatic.
 
 MLIR achieves automatic verification of an Op's interfaces and traits via
-variadic magic.
+variadic template magic.
 
 ```c++
 template <typename ConcreteType, template <typename T> class... Traits>
