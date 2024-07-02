@@ -110,10 +110,3 @@ for an externally defined `Op`, or for implementing an externally defined interf
 for his `Op`. The only restriction is that both the `Op` and the interface cannot
 be externally defined, and this comes directly from Rust's restriction on either
 a trait or a type that implements the trait to be in the current crate.
-
-**edit**: I [now](https://github.com/vaivaswatha/pliron/commit/a25b1637132dbf1cb04839841e6494ea42db4918)
-use the [inventory](https://crates.io/crates/inventory) crate instead of
-[linkme](https://github.com/dtolnay/linkme) to achieve the same goal. While `linkme` uses
-linker magic to collect interface verifiers for an `Op`/`Attribute`, `inventory` uses
-"life before main" magic to do the same collection. The advantage with `inventory` is that
-the project is again back to using `#[forbid(unsafe_code)]`.
