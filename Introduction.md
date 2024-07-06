@@ -89,5 +89,5 @@ There is plenty of work left to do to make the project adaptable.
 
 and a whole lot more ...
 
-Further reading:
+## Further reading:
 1. A [comparison](Comparison-with-other-compiler-frameworks) of `pliron` with other compiler frameworks
