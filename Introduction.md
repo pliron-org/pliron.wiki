@@ -69,8 +69,8 @@ Aborted (core dumped)
 ```
 
 What makes this hard to debug?
-  1. Even after opr1 was erased, dumping it actually works, giving an impression that it's all ﬁne at that point.
-  2. The crash message provides no information as to why it happened. In a large program, to easily debug this, a developer must be familiar with MLIR internals, which isn't common for Rust programmers using this API. Often Rust programmers may not even be ﬂuent in C++.
+  1. Even after `opr1` was erased, dumping it actually works, giving an impression that it's all ﬁne at that point.
+  2. The crash message provides no information as to why it happened. In a large program, to be able to debug this, a developer must be familiar with MLIR internals, which isn't common for Rust programmers using this API. Often Rust programmers may not even be ﬂuent in C++.
 
 Additionally, Rust wrappers around the C API does not provide the convenience and safety of a natively written framework. In essence, the static memory safety guarantees of Rust are now limited by the Rust wrappers around opaque C types.
 
