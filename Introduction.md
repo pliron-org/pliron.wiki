@@ -88,3 +88,6 @@ There is plenty of work left to do to make the project adaptable.
 5. Integrate suitable [APInt](https://github.com/vaivaswatha/pliron/issues/1) and `APFloat` libraries for numeric constants.
 
 and a whole lot more ...
+
+Further reading:
+1. A [comparison](Introduction) of `pliron` with other compiler frameworks
