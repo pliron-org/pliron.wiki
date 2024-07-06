@@ -25,3 +25,53 @@ As with MLIR, `module`, `func`, `constant` and `return` are operations, prefixed
 containing a function `foo` that returns a constant `0`.
 
 ## Motivation
+
+For compilers, static analyzers and other related tools written in Rust, today, the only way to adopt MLIR is by wrapping around MLIR's C bindings. Such an endeavour however comes at a cost: debugging is hard. Here's an illustrative example:
+
+```
+// Built against LLVM release 16.0.5
+ 1│#include <mlir-c/IR.h>
+ 2│
+ 3│int main() {
+ 4│ MlirContext ctx = mlirContextCreate();
+ 5│ MlirStringRef filname = mlirStringRefCreateFromCString("foo.mlir");
+ 6│ MlirLocation loc = mlirLocationFileLineColGet(ctx, filname, 1, 1);
+ 7│
+ 8│ MlirModule module1 = mlirModuleCreateEmpty(loc);
+ 9│ MlirOperation opr1 = mlirModuleGetOperation(module1);
+10│
+11│ // mlirOperationDestroy(opr1);
+12│
+13│ mlirOperationDump(opr1);
+14│ MlirOperation opr2 = mlirOperationClone(opr1);
+15│ mlirOperationDump(opr2);
+16│
+17│ return 0;
+18│}
+```
+
+Running this code prints the following:
+```
+module {
+}
+module {
+}
+```
+
+If line 11 is uncommented, then the following is printed and the program crashes.
+```
+"builtin.module"() ({
+}) : () -> ()
+test.out: llvm-project/mlir/lib/IR/Region.cpp:79: void
+mlir::Region::cloneInto(mlir::Region *, Region::iterator, mlir::IRMapping
+&): Assertion `this != dest && "cannot clone region into itself"' failed.
+Aborted (core dumped)
+```
+
+What makes this hard to debug?
+  1. Even after opr1 was erased, dumping it actually works, giving an impression that it's all ﬁne at that point.
+  2. The crash message provides no information as to why it happened. In a large program, to easily debug this, a developer must be familiar with MLIR internals, which isn't common for Rust programmers using this API. Often Rust programmers may not even be ﬂuent in C++.
+
+Additionally, Rust wrappers around the C API does not provide the convenience and safety of a natively written framework. In essence, the static memory safety guarantees of Rust are now limited by the Rust wrappers around opaque C types.
+
+## Current Status
