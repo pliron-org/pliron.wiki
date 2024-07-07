@@ -49,6 +49,8 @@ decl_op_interface! {
 ```
 </details>
 
+Here, the `decl_op_interface` effectively declares a Rust trait.
+
 ## Verifying Interfaces
 An Op implementing an interface must satisfy certain constraints defined by
 the interface itself. While an Op's verifier can manually call the verifier
