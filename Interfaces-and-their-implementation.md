@@ -49,7 +49,7 @@ decl_op_interface! {
 ```
 </details>
 
-Here, the `decl_op_interface` effectively declares a Rust trait.
+Here, the `decl_op_interface!` macro effectively declares a Rust trait.
 
 ## Verifying Interfaces
 An Op implementing an interface must satisfy certain constraints defined by
