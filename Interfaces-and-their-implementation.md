@@ -1,4 +1,4 @@
-# Automatically Verifying Implementation of Interfaces
+# Interfaces
 
 `pliron` is an extensible IR framework. This means that the framework does
 not restrict the kind of Operations (Ops / Opcodes), Attributes or Types that can be
