@@ -2,7 +2,8 @@
 
 `pliron` is an extensible IR framework. This means that the framework does
 not restrict the kind of Operations (Ops / Opcodes), Attributes or Types that can be
-represented in or is part of the IR. Each of these have their own semantics.
+represented in the IR. A user is free to define new `Op`s, `Attribute`s or `Type`s and
+assign semantics to them.
 
 For sanity to prevail, to not have to specify analyses and transformations details
 for each of these individually, common behaviour can be grouped into an Interface.
@@ -10,43 +11,39 @@ MLIR uses [Interface](https://mlir.llvm.org/docs/Interfaces/)s and
 [Trait](https://mlir.llvm.org/docs/Traits/)s to achieve this. There is some
 [difference](https://mlir.llvm.org/getting_started/Faq/#what-is-the-difference-between-traits-and-interfaces) between the two.
 
-In `pliron`, we use rust `trait`s to model this common behaviour, with
-conversion from a base [&dyn Op](https://github.com/vaivaswatha/pliron/blob/8be9bdde9678c6e34f9c9d2ed398bae3bd8cd125/src/op.rs#L88) to an interface
-(`dyn`) object achieved using the
-[intertrait](https://docs.rs/intertrait/latest/intertrait/) crate. As an example,
-here's an Interface for `Op`s that always have exactly one region: 
+In `pliron`, we wrap around Rust traits to 
+
+As an example, here's an Interface for `Op`s that always have exactly one region: 
 
 <details>
 <summary>
 
-the [OneRegionInterface](https://github.com/vaivaswatha/pliron/blob/8be9bdde9678c6e34f9c9d2ed398bae3bd8cd125/src/dialects/builtin/op_interfaces.rs#L53).
+The [OneRegionInterface](https://github.com/vaivaswatha/pliron/blob/a1d971919e7cb79baac911b268f28848f2a886f5/src/builtin/op_interfaces.rs#L130).
 
 </summary>
 
 ```rust
-pub trait OneRegionInterface: Op {
-    fn get_region(&self, ctx: &Context) -> Ptr<Region> {
-        self.get_operation()
-            .deref(ctx)
-            .get_region(0)
-            .expect("Expected OneRegion Op to contain a region")
-    }
-
-    /// Checks that the operation has exactly one region.
-    fn verify(op: &dyn Op, ctx: &Context) -> Result<(), CompilerError>
-    where
-        Self: Sized,
-    {
-        let self_op = op.get_operation().deref(ctx);
-        if self_op.regions.len() != 1 {
-            return Err(CompilerError::VerificationError {
-                msg: format!(
-                    "Op {} must have single region.",
-                    op.get_opid().with_ctx(ctx)
-                ),
-            });
+decl_op_interface! {
+    /// [Op]s that have exactly one region.
+    OneRegionInterface {
+        /// Get the single region that this [Op] has.
+        fn get_region(&self, ctx: &Context) -> Ptr<Region> {
+            self.get_operation()
+                .deref(ctx)
+                .get_region(0)
         }
-        Ok(())
+
+        /// Checks that the operation has exactly one region.
+        fn verify(op: &dyn Op, ctx: &Context) -> Result<()>
+        where
+            Self: Sized,
+        {
+            let self_op = op.get_operation().deref(ctx);
+            if self_op.regions.len() != 1 {
+                return verify_err!(self_op.loc(), OneRegionVerifyErr(op.get_opid().to_string()));
+            }
+            Ok(())
+        }
     }
 }
 ```
