@@ -76,6 +76,8 @@ Additionally, Rust wrappers around the C API does not provide the convenience an
 
 ## Current Status
 
+In it's current state `pliron` is a compiler infrastructure and not yet a useful compiler. In other words, the tools and data-structures to represent an IR (or multiple dialects of them) are mostly there, but there are no useful algorithms (analyses / optimizations) implemented yet. We have a proof-of-concept [LLVM-IR dialect](pliron-llvm/README.md) that is capable of representing a simple fibonacci program.
+
 ## What next?
 At its current state, `pliron` only demonstrates that it is possible
 (and practical) to write an MLIR-like extensible compiler in Rust.
