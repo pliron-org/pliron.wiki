@@ -5,5 +5,5 @@
 
 * [Introducing `pliron`](Introduction)
 * [Comparison with other Compiler Frameworks](Comparison-with-other-compiler-frameworks)
-* [Automatically Verifying Implementation of Interfaces](https://github.com/vaivaswatha/pliron/wiki/Automatically-Verifying-Implementation-of-Interfaces)
+* [Interfaces and their implementation](Interfaces-and-their-implementation)
 </details>
