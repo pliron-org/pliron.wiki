@@ -66,7 +66,7 @@ Interfaces convey that an `Op` implementing it provides certain functionality or
 
 that can be called for any interface (Rust trait) object `dyn T`.
 
-To enable this, `pliron` provides [infrastructure](https://github.com/vaivaswatha/pliron/blob/master/src/trait_cast.rs) for casting from `dyn Any` to `dyn Trait`, for traits that the type contained by the `Any` object implements. This utility works by maintaining a static table that maps `TypeId`s of concrete types to each interface (Rust trait) that it implements, and querying the table when performing the actual cast. The `impl_op_interface!` macro is responsible to make an entry in this static table so that future queries can perform the actual cast. We use the [downcast_rs](https://docs.rs/downcast-rs/latest/downcast_rs/) crate to help upcast `dyn Op` objects to an `Any` object so that we can use the above `trait_cast` utility.
+To enable this, `pliron` provides [infrastructure](https://github.com/vaivaswatha/pliron/blob/master/src/trait_cast.rs) for casting from `dyn Any` to `dyn Trait`, for traits that the type contained by the `Any` object implements. This utility works by maintaining a static table `TRAIT_CASTERS_MAP` that maps `TypeId`s of concrete types to each interface (Rust trait) that it implements, and querying the table when performing the actual cast. The `impl_op_interface!` macro is responsible to make an entry in this static table so that future queries can perform the actual cast. We use the [downcast_rs](https://docs.rs/downcast-rs/latest/downcast_rs/) crate to help upcast `dyn Op` objects to an `Any` object so that we can use the above `trait_cast` utility.
 
 ## Verifying Interfaces
 An Op implementing an interface must satisfy certain constraints defined by
@@ -104,24 +104,39 @@ Figuring out how to get automatic verification of interfaces took me sometime.
 In short, we need to generate, at compile time, a function that has calls to
 every interface implemented by an Op. A less desirable, but
 [simpler solution](https://www.reddit.com/r/rust/comments/13um4gn/comment/jmb0c4g/?utm_source=share&utm_medium=web2x&context=3)
-was to have the definition of an Op explicitly list the interfaces that it
+was to have the definition of an `Op` explicitly list the interfaces that it
 implements. While this has the same downside as MLIR's solution, there is also
 the possibility that a user implements an interface but forgets to add it
 to this list.
 
-The current solution involves using the [linkme](https://docs.rs/linkme/latest/linkme/) crate.
-The library allows us to declare a static array `distributed_slice` of const
-expressions, whose contents can be any static value of that type, marked by a
-provided macro. Every marked element is finally linked into one `distributed_slice`.
+An additional requirement is that we want the verifiers of super-interfaces to
+run before the sub-interfaces. This allows every verifier implementation to
+conveniently assume that it's super-interface is already verified.
 
-The solution is to declare one `distributed_slice` for each declared `Op`, and then,
-for every Interface `Intrf` that it implements, `Intrf`'s `verify` method to be
-a part of this `distributed_slice`. At the time of actual verification, the slice
-will be traversed and each element called. All of this is simplified with the
-`decl_op_interface!` and `impl_op_interface!` macros
+To get this working, we declare a static `OP_INTERFACE_VERIFIERS_MAP` that
+maps `Op`s to an ordered (as per the super-interface dependence) list of
+verifiers. So when an `Op` needs to be verified, each verifier for that `Op`
+in this list is called, in order. This is again made convenient by the 
+`impl_op_interface!` macro that helps register verifiers of `Op` interfaces
+into this map. The map is [Lazy](https://doc.rust-lang.org/stable/std/sync/struct.LazyLock.html)
+and hence is built on the first access, which involves sorting a list of dependences pairs,
+to arrive at the final order.
 
-This solution also does not limit the user from implementing his own interface
-for an externally defined `Op`, or for implementing an externally defined interface
-for his `Op`. The only restriction is that both the `Op` and the interface cannot
-be externally defined, and this comes directly from Rust's restriction on either
-a trait or a type that implements the trait to be in the current crate.
+## Distributed updates of static tables
+
+In both the topics above, we maintain tables `TRAIT_CASTERS_MAP` and `OP_INTERFACE_VERIFIERS_MAP`
+that need to be updated at each application of `impl_op_interface!`, but all at compile time.
+
+The [linkme](https://docs.rs/linkme/latest/linkme/) crate allows us to declare
+a static array `distributed_slice` of const expressions, whose contents can be
+any static value of that type, marked by a provided macro. Every marked element
+is finally **linked** into one `distributed_slice`.
+
+## Conclusion
+
+Our solution has the added advantage of not limiting the user from implementing
+his own interface for an externally defined `Op`, or for implementing an externally
+defined interface for his `Op`. The only restriction is that both the `Op` and the
+interface cannot be externally defined, and this comes directly from Rust's
+restriction on either a trait or a type that implements the trait to be in
+the current crate.
