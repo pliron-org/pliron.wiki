@@ -55,13 +55,12 @@ Complementary to `decl_op_interface!`, we also have a `impl_op_interface!` macro
 
 These two macros, in addition to declaring and implementing Rust traits, also enable the following additional functionality:
 1. Casting from a `dyn Op` to a `dyn Interface` object, thus enabling dynamic checking and use of interfaces.
-2. Automatic verification of Interface properties. For example, a verifier for the `OneRegionInterface` above must ensure that every Op that implements the interface must have exactly one region. These macros ensure that such an Interface verifier is automatically called when the verifier for the Op is called.
+2. Automatic verification of Interface properties. For example, a verifier for the `OneRegionInterface` above must ensure that every `Op` that implements the interface must have exactly one region. These macros ensure that such an Interface verifier is automatically called when the verifier for the `Op` is called.
 
 We now go on to discuss how these two functionality work, in more detail.
 
 ## Interface casts
-
-
+Interfaces convey that an `Op` implementing it provides certain functionality or holds certain properties. When working on the IR, it becomes essential to, given a `dyn Op`, determine whether the `Op` implements an interface, and if it does, to be able to call the methods defined by that interface. i.e., we want a function [`pub fn op_cast<T: ?Sized + Op>(op: &dyn Op) -> Option<&T>`](https://github.com/vaivaswatha/pliron/blob/a1d971919e7cb79baac911b268f28848f2a886f5/src/op.rs#L220), that can be called for any interface (Rust trait) `T`.
 
 ## Verifying Interfaces
 An Op implementing an interface must satisfy certain constraints defined by
