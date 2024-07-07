@@ -191,14 +191,14 @@ functionality with similar external behaviour, but implemented differently.
 
 What MLIR terms as Traits and Interfaces are both provided and
 implemented in terms of interfaces. Interfaces are just Rust traits
-with either of `Op` or `Attribute` being a super trait. A concrete
-`Op` or an `Attribute` can choose to `impl` an interface. It is
-possible to check, at runtime, whether an attribute object or an
-op object `impl`s a particular interface and cast it to a trait
-object of that interface. This ability to cast between trait objects
-is provided by the [intertrait](https://docs.rs/intertrait/latest/intertrait/)
-crate.
+with either of `Op`, `Attribute` or `Type` being a super trait. A concrete
+`Op`, `Attribute` or `Type` can choose to `impl` an interface. It is
+possible to check, at runtime, whether an op, attribute or type object`impl`s
+a particular interface and cast it to a trait object of that interface.
 
 `abstraps` on the other hand provides similar functionality via
 [its own implementation](https://github.com/femtomc/abstraps/blob/df66ec4950af781acfaf1e69ab7f4095a268be33/src/core/interfaces.rs)
 of vtables to keep track of trait objects.
+
+Details on the implementation of interfaces, casting to interface objects and
+verifying them are provided in the [interfaces](Interfaces) article.
