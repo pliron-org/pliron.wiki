@@ -201,4 +201,4 @@ a particular interface and cast it to a trait object of that interface.
 of vtables to keep track of trait objects.
 
 Details on the implementation of interfaces, casting to interface objects and
-verifying them are provided in the [interfaces](Interfaces) article.
+verifying them are provided in the [interfaces](Interfaces-and-their-implementation) article.
