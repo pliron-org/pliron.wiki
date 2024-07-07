@@ -1,11 +1,11 @@
 # Interfaces
 
 `pliron` is an extensible IR framework. This means that the framework does
-not restrict the kind of Operations (Ops / Opcodes), Attributes or Types that can be
+not restrict the kind of `Operations` (`Op`s / Opcodes), `Attribute`s or `Type`s that can be
 represented in the IR. A user is free to define new `Op`s, `Attribute`s or `Type`s and
 assign semantics to them.
 
-For sanity to prevail, to not have to specify analyses and transformations details
+For sanity to prevail, to not have to specify analysis and transformation details
 for each of these individually, common behaviour can be grouped into an Interface.
 MLIR uses [Interface](https://mlir.llvm.org/docs/Interfaces/)s and
 [Trait](https://mlir.llvm.org/docs/Traits/)s to achieve this. There is some
