@@ -51,7 +51,7 @@ decl_op_interface! {
 
 Here, the `decl_op_interface!` macro effectively declares a Rust trait. It also allows specifying "super-interfaces", which translate to Rust's super-traits. If `IntX` is a super-interface of `IntY`, then, an `Op` implementing `IntY` must also implement `IntX`.
 
-Complementary to `decl_op_interface!`, we also have a `impl_op_interface!` macro that helps an `Op` implement an interface, effectively implementing the background Rust trait.
+Complementary to `decl_op_interface!`, we also have an `impl_op_interface!` macro that helps an `Op` implement an interface, effectively implementing the background Rust trait.
 
 These two macros, in addition to declaring and implementing Rust traits, also enable the following additional functionality:
 1. Casting from a `dyn Op` to a `dyn Interface` object, thus enabling dynamic checking and use of interfaces.
@@ -102,7 +102,7 @@ in client code (i.e., not part of the library in which the Op is defined).
 
 Figuring out how to get automatic verification of interfaces took me sometime.
 In short, we need to generate, at compile time, a function that has calls to
-every interface implemented by an Op. A less desirable, but
+every interface implemented by an `Op`. A less desirable, but
 [simpler solution](https://www.reddit.com/r/rust/comments/13um4gn/comment/jmb0c4g/?utm_source=share&utm_medium=web2x&context=3)
 was to have the definition of an `Op` explicitly list the interfaces that it
 implements. While this has the same downside as MLIR's solution, there is also
@@ -119,7 +119,7 @@ verifiers. So when an `Op` needs to be verified, each verifier for that `Op`
 in this list is called, in order. This is again made convenient by the 
 `impl_op_interface!` macro that helps register verifiers of `Op` interfaces
 into this map. The map is [Lazy](https://doc.rust-lang.org/stable/std/sync/struct.LazyLock.html)
-and hence is built on the first access, which involves sorting a list of dependences pairs,
+and hence is built on the first access, which involves sorting a list of dependence pairs,
 to arrive at the final order.
 
 ## Distributed updates of static tables
