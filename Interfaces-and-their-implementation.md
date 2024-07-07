@@ -64,7 +64,9 @@ Interfaces convey that an `Op` implementing it provides certain functionality or
 
     pub fn op_cast<T: ?Sized + Op>(op: &dyn Op) -> Option<&T>
 
-that can be called for any interface (Rust trait) `T`.
+that can be called for any interface (Rust trait) object `dyn T`.
+
+To enable this, `pliron` provides [infrastructure](https://github.com/vaivaswatha/pliron/blob/master/src/trait_cast.rs) for casting from `dyn Any` to `dyn Trait`, for traits that the type contained by the `Any` object implements. This utility works by maintaining a static table that maps `TypeId`s of concrete types to each interface (Rust trait) that it implements, and querying the table when performing the actual cast. The `impl_op_interface!` macro is responsible to make an entry in this static table so that future queries can perform the actual cast. We use the [downcast_rs](https://docs.rs/downcast-rs/latest/downcast_rs/) crate to help upcast `dyn Op` objects to an `Any` object so that we can use the above `trait_cast` utility.
 
 ## Verifying Interfaces
 An Op implementing an interface must satisfy certain constraints defined by
@@ -107,7 +109,7 @@ implements. While this has the same downside as MLIR's solution, there is also
 the possibility that a user implements an interface but forgets to add it
 to this list.
 
-My solution involves using the [linkme](https://docs.rs/linkme/latest/linkme/) crate.
+The current solution involves using the [linkme](https://docs.rs/linkme/latest/linkme/) crate.
 The library allows us to declare a static array `distributed_slice` of const
 expressions, whose contents can be any static value of that type, marked by a
 provided macro. Every marked element is finally linked into one `distributed_slice`.
@@ -115,9 +117,8 @@ provided macro. Every marked element is finally linked into one `distributed_sli
 The solution is to declare one `distributed_slice` for each declared `Op`, and then,
 for every Interface `Intrf` that it implements, `Intrf`'s `verify` method to be
 a part of this `distributed_slice`. At the time of actual verification, the slice
-will be traversed and each element called. All of this is simplified with wrapper
-macros for declaring an `Op` and for an `Op` to implement an interface. If you're
-a keen reader and want to see the actual code, it's [here](https://github.com/vaivaswatha/pliron/commit/f171ea0559d731de8f1e570c4637c45197a67cde).
+will be traversed and each element called. All of this is simplified with the
+`decl_op_interface!` and `impl_op_interface!` macros
 
 This solution also does not limit the user from implementing his own interface
 for an externally defined `Op`, or for implementing an externally defined interface
