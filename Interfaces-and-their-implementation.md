@@ -62,7 +62,7 @@ We now go on to discuss how these two functionality work, in more detail.
 ## Interface casts
 Interfaces convey that an `Op` implementing it provides certain functionality or holds certain properties. When working on the IR, it becomes essential to, given a `dyn Op`, determine whether the `Op` implements an interface, and if it does, to be able to call the methods defined by that interface. i.e., we want a [function](https://github.com/vaivaswatha/pliron/blob/a1d971919e7cb79baac911b268f28848f2a886f5/src/op.rs#L220)
 
-    `pub fn op_cast<T: ?Sized + Op>(op: &dyn Op) -> Option<&T>`
+    pub fn op_cast<T: ?Sized + Op>(op: &dyn Op) -> Option<&T>
 
 that can be called for any interface (Rust trait) `T`.
 
