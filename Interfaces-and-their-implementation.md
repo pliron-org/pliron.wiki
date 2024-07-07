@@ -11,7 +11,7 @@ MLIR uses [Interface](https://mlir.llvm.org/docs/Interfaces/)s and
 [Trait](https://mlir.llvm.org/docs/Traits/)s to achieve this. There is some
 [difference](https://mlir.llvm.org/getting_started/Faq/#what-is-the-difference-between-traits-and-interfaces) between the two.
 
-In `pliron`, we wrap around Rust traits to provide Interfaces.
+In `pliron`, we wrap around Rust traits to provide Interfaces. In the following discussion, we use `Op` and `Op` interfaces to explain the workings of interfaces, but it equally applies to `Attribute`s and `Type`s.
 
 As an example, here's an Interface for `Op`s that always have exactly one region: 
 
@@ -54,12 +54,13 @@ Here, the `decl_op_interface!` macro effectively declares a Rust trait. It also 
 Complementary to `decl_op_interface!`, we also have a `impl_op_interface!` macro that helps an `Op` implement an interface, effectively implementing the background Rust trait.
 
 These two macros, in addition to declaring and implementing Rust traits, also enable the following additional functionality:
-1. Casting from a `dyn Op` (or `Attribute` or `Type`) to a `dyn Interface` object, thus enabling dynamic checking and use of interfaces.
+1. Casting from a `dyn Op` to a `dyn Interface` object, thus enabling dynamic checking and use of interfaces.
 2. Automatic verification of Interface properties. For example, a verifier for the `OneRegionInterface` above must ensure that every Op that implements the interface must have exactly one region. These macros ensure that such an Interface verifier is automatically called when the verifier for the Op is called.
 
 We now go on to discuss how these two functionality work, in more detail.
 
 ## Interface casts
+
 
 
 ## Verifying Interfaces
