@@ -190,7 +190,7 @@ compilers like MLIR. Both `abstraps` and `pliron` provide interface
 functionality with similar external behaviour, but implemented differently.
 
 What MLIR terms as Traits and Interfaces are both provided and
-implemented in terms of interfaces. Interfaces are just Rust traits
+implemented as Interfaces in `pliron`. Interfaces are just Rust traits
 with either of `Op`, `Attribute` or `Type` being a super trait. A concrete
 `Op`, `Attribute` or `Type` can choose to `impl` an interface. It is
 possible to check, at runtime, whether an op, attribute or type object`impl`s
