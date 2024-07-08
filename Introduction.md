@@ -81,7 +81,7 @@ In it's current state `pliron` is a compiler infrastructure and not yet a useful
 ## What next?
 At its current state, `pliron` only demonstrates that it is possible
 (and practical) to write an MLIR-like extensible compiler in Rust.
-There is plenty of work left to do to make the project adaptable.
+There is plenty of work left to enable production use of `pliron`.
 
 1. Provide a proof-of-concept dialect for the cranelift IR.
 2. Complete the `LLVM` dialect.
