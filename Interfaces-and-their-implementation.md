@@ -69,12 +69,12 @@ that can be called for any interface (Rust trait) object `dyn T`.
 To enable this, `pliron` provides [infrastructure](https://github.com/vaivaswatha/pliron/blob/master/src/trait_cast.rs) for casting from `dyn Any` to `dyn Trait`, for traits that the type contained by the `Any` object implements. This utility works by maintaining a static table `TRAIT_CASTERS_MAP` that maps `TypeId`s of concrete types to each interface (Rust trait) that it implements, and querying the table when performing the actual cast. The `impl_op_interface!` macro is responsible to make an entry in this static table so that future queries can perform the actual cast. We use the [downcast_rs](https://docs.rs/downcast-rs/latest/downcast_rs/) crate to help upcast `dyn Op` objects to an `Any` object so that we can use the above `trait_cast` utility.
 
 ## Verifying Interfaces
-An Op implementing an interface must satisfy certain constraints defined by
-the interface itself. While an Op's verifier can manually call the verifier
+An `Op` implementing an interface must satisfy certain constraints defined by
+the interface itself. While an `Op`'s verifier can manually call the verifier
 for each interface that it implements, it is certainly more convenient and
 safer to have that be automatic.
 
-MLIR achieves automatic verification of an Op's interfaces and traits via
+MLIR achieves automatic verification of an `Op`'s interfaces and traits via
 variadic template magic.
 
 ```c++
@@ -93,16 +93,15 @@ class Op : public OpState, public Traits<ConcreteType>... {
 }
 ```
 
-Every trait or interface that an Op implements is listed as a type parameter
-during the class definition of that Op. A behaviour different from the interface's
+Every trait or interface that an `Op` implements is listed as a type parameter
+during the class definition of that `Op`. A behaviour different from the interface's
 default definition will be overridden in the class definition. A minor downside to
-this approach is that, implementing a new interface for an Op requires changes to
-the Op's definition. This is especially a problem when the interface is defined
-in client code (i.e., not part of the library in which the Op is defined).
+this approach is that, implementing a new interface for an `Op` requires changes to
+the `Op`'s definition. This is especially a problem when the interface is defined
+in client code (i.e., not part of the library in which the `Op` is defined).
 
-Figuring out how to get automatic verification of interfaces took me sometime.
-In short, we need to generate, at compile time, a function that has calls to
-every interface implemented by an `Op`. A less desirable, but
+To get automatic verification of interfaces for `pliron`, we need to generate, at compile time,
+a function that has calls to every interface implemented by an `Op`. A less desirable, but
 [simpler solution](https://www.reddit.com/r/rust/comments/13um4gn/comment/jmb0c4g/?utm_source=share&utm_medium=web2x&context=3)
 was to have the definition of an `Op` explicitly list the interfaces that it
 implements. While this has the same downside as MLIR's solution, there is also
