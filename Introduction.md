@@ -72,9 +72,9 @@ What makes this hard to debug?
   1. Even after `opr1` was erased, dumping it actually works, giving an impression that it's all ﬁne at that point.
   2. The crash message provides no information as to why it happened. In a large program, to be able to debug this, a developer must be familiar with MLIR internals, which isn't common for Rust programmers using this API. Often Rust programmers may not even be ﬂuent in C++.
 
-### LLVM-C: Its type-system
+### LLVM/MLIR C-API: Limitations
 
-The type-system exposed by the llvm-c API is fundamentally weaker than what can be natively expressed in Rust (or even C++).
+The type-system exposed by the llvm-c (or mlir-c) API is fundamentally weaker than what can be natively expressed in Rust (or even C++).
 
 As an example, the C++ API of LLVM provides an `IntegerType::getBitWidth` method. Its counterpart in the C-API is `LLVMGetIntTypeWidth(LLVMTypeRef IntegerTy)`. The argument here is a generic `LLVMTypeRef`. Thus the type-system does not prevent us from calling this function with a type other than `IntegerType`. In the best case (with a debug-build), this hits an assert at runtime, but otherwise we end up with a non-deterministic value or a crash.
 
