@@ -72,7 +72,17 @@ What makes this hard to debug?
   1. Even after `opr1` was erased, dumping it actually works, giving an impression that it's all ﬁne at that point.
   2. The crash message provides no information as to why it happened. In a large program, to be able to debug this, a developer must be familiar with MLIR internals, which isn't common for Rust programmers using this API. Often Rust programmers may not even be ﬂuent in C++.
 
-Additionally, Rust wrappers around the C API does not provide the convenience and safety of a natively written framework. In essence, the static memory safety guarantees of Rust are now limited by the Rust wrappers around opaque C types.
+### LLVM-C: Its type-system
+
+The type-system exposed by the llvm-c API is fundamentally weaker than what can be natively expressed in Rust (or even C++).
+
+As an example, the C++ API of LLVM provides an `IntegerType::getBitWidth` method. Its counterpart in the C-API is `LLVMGetIntTypeWidth(LLVMTypeRef IntegerTy)`. The argument here is a generic `LLVMTypeRef`. Thus the type-system does not prevent us from calling this function with a type other than `IntegerType`. In the best case (with a debug-build), this hits an assert at runtime, but otherwise we end up with a non-deterministic value or a crash.
+
+To overcome the type-system limitation, projects such as [inkwell](https://github.com/thedan64/inkwell/) define Rust types over the llvm-c types to provide a safer API. This however has limitations because we cannot always validate the inputs to an llvm-c function. For example, GEP indices [cannot be validated](https://github.com/TheDan64/inkwell/issues/514) before we construct a GEP, leading to possible crashes.
+
+This problem is further amplified by the fact that the llvm-c API does not expose many functionalities that are available in the C++ API. For example, when constructing an `ArrayType`, to pre-validate that the element type is valid, one could call `ArrayType::isValidElementType` with the C++ API. But this is not available in the C-API. Similarly, the LLVM community [was reluctant](https://github.com/llvm/llvm-project/pull/95693#issuecomment-2171763119) to expose `GetElementPtrInst::getIndexedType`, a public C++ method in the LLVM-C API. Without this, we'll need to re-implement the method if we want to validate the indices before building a GEP.
+
+Finally, and obviously, the static memory safety guarantees of Rust are lost when interacting with a C++ library, limiting it to outside the Rust wrappers. A natively written framework guarantees memory safety.
 
 ## Current Status
 
