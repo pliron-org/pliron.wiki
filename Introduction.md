@@ -82,6 +82,8 @@ To overcome the type-system limitation, projects such as [inkwell](https://githu
 
 This problem is further amplified by the fact that the llvm-c API does not expose many functionalities that are available in the C++ API. For example, when constructing an `ArrayType`, to pre-validate that the element type is valid, one could call `ArrayType::isValidElementType` with the C++ API. But this is not available in the C-API. Similarly, the LLVM community [was reluctant](https://github.com/llvm/llvm-project/pull/95693#issuecomment-2171763119) to expose `GetElementPtrInst::getIndexedType`, a public C++ method in the LLVM-C API. Without this, we'll need to re-implement the method if we want to validate the indices before building a GEP.
 
+The MLIR C-API is, moreover, limited in higher-level functionality that it provides. It is not designed (or does not yet provide) means to create new dialects, interfaces, types or interfaces, but rather use the ones already defined in the MLIR codebase.
+
 Finally, and obviously, the static memory safety guarantees of Rust are lost when interacting with a C++ library, limiting it to outside the Rust wrappers. A natively written framework guarantees memory safety.
 
 ## Current Status
