@@ -29,7 +29,7 @@ containing a function `foo` that returns a constant `0`.
 For compilers, static analyzers and other related tools written in Rust, today, the only way to adopt MLIR is by wrapping around MLIR's C bindings. Such an endeavour however comes at a cost: debugging is hard. Here's an illustrative example:
 
 ```
-// Built against LLVM release 16.0.5
+// Built against LLVM Debug 18.1.2
  1│#include <mlir-c/IR.h>
  2│
  3│int main() {
