@@ -83,7 +83,7 @@ To overcome the type-system limitation, projects such as [inkwell](https://githu
 This problem is further amplified by the fact that the llvm-c API does not expose many functionalities that are available in the C++ API. For example, when constructing an `ArrayType`, to pre-validate that the element type is valid, one could call `ArrayType::isValidElementType` with the C++ API. But this is not available in the C-API. Similarly, the LLVM community [was reluctant](https://github.com/llvm/llvm-project/pull/95693#issuecomment-2171763119) to expose `GetElementPtrInst::getIndexedType`, a public C++ method in the LLVM-C API. Without this, we'll need to re-implement the method if we want to validate the indices before building a GEP.
 
 More importantly, the C-API is limited in the higher-level compiler functionality that it provides. For example:
-- The MLIR-C API does not provide means to create new dialects, interfaces, types or interfaces, but rather use [what is already defined](https://discourse.llvm.org/t/pliron-an-extensible-compiler-ir-framework-inspired-by-mlir-and-written-in-safe-rust/71906/8) in the MLIR codebase.
+- The MLIR-C API does not provide means to create new dialects, operations, types or interfaces, but rather use [what is already defined](https://discourse.llvm.org/t/pliron-an-extensible-compiler-ir-framework-inspired-by-mlir-and-written-in-safe-rust/71906/8) in the MLIR codebase.
 - The LLVM-C API does not provide access to the many analyses / transformations directly that's available in LLVM. One cannot get the dominator tree of a function or do a SCEV analysis from the C-API, for example.
 
 In other words, the C-API is designed to interact with the compiler, not to extend it.
