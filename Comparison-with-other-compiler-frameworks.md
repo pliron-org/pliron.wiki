@@ -75,7 +75,7 @@ allowing safe mutation of individual entities.
 Most non-Rust compilers implement sequences of instructions (operations)
 in a basic block, or the sequence of basic blocks
 in a function (region in general) as linked lists. The `sway`
-compiler and `abstraps` both simply use `Vec` instead. This is quite
+compiler, `abstraps` and [rustc](https://github.com/rust-lang/rust/blob/69e36d65f93f81f4cbd8a3191c33be3fc201f095/compiler/rustc_middle/src/mir/mod.rs#L1397) all simply use `Vec` instead. This is quite
 inefficient for many compiler transforms, which require inserting
 and deleting any instruction or basic block, with just a reference
 to that instruction or block. `cranelift` on the other hand
