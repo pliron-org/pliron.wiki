@@ -109,7 +109,7 @@ There is no real def-use information available. `abstraps` does not,
 yet, implement any functionality related to def-use information.
 
 `pliron`, similar to LLVM (and consequently MLIR), provides
-first-class support for [def-use chains](https://github.com/vaivaswatha/pliron/blob/bc0eb57f39273ac1ea3cac03de941de80f6f137c/src/use_def_lists.rs).
+first-class support for [def-use chains](https://github.com/vaivaswatha/pliron/blob/master/src/value.rs).
 
 ## The Type System
 The `sway` compiler and `cranelift`, similar to LLVM, provides
