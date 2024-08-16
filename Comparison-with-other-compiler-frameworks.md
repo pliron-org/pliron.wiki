@@ -133,9 +133,11 @@ Types implement `ArenaObj` and are thus referred to using
 `Ptr<TypeObj>`.
 
 Types are immutable once constructed (and hence can be uniqued).
-The exception is when types are not finalised on creation. All types
-must be finalised before they are used (or else, the verifier will fail). This allows building recursive types. See the
-[StructType](https://github.com/vaivaswatha/pliron/blob/bc0eb57f39273ac1ea3cac03de941de80f6f137c/src/dialects/llvm/types.rs) in the `llvm` dialect, which allows building types such as
+The exception is when the type chooses to manually implement `Hash`,
+skipping certain components from the hash. This allows building recursive types.
+In such a case, uniquing happens based on what components are part of the `Hash`.
+See the [StructType](https://github.com/vaivaswatha/pliron/blob/2736a183e6122d153c45a5839d399108ad463b19/pliron-llvm/src/types.rs)
+in the `llvm` dialect, which allows building types such as
 `LinkedList { data: i64, next: llvm.ptr<LinkedList>, }`.
 
 Type objects (i.e, objects implementing the `Type` trait) can be
