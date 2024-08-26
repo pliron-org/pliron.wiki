@@ -43,6 +43,11 @@ pub trait OneRegionInterface {
 Here, the `#[op_interface]` annotates the Rust trait as an `Op` Interface. Complementary to it, we also have an `#[op_interface_impl]` macro that helps an `Op` implement an interface.
 
 ```
+#[op_interface]
+pub trait MyOpInterface {
+  fn gubbi(&self);
+}
+
 #[op_interface_impl]
 impl MyOpInterface for MyOp {
     fn gubbi(&self) { println!("gubbi"); }
