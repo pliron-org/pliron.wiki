@@ -117,7 +117,7 @@ To get this working, we declare a static `OP_INTERFACE_VERIFIERS_MAP` that
 maps `Op`s to an ordered (as per the super-interface dependence) list of
 verifiers. So when an `Op` needs to be verified, each verifier for that `Op`
 in this list is called, in order. This is again made convenient by the 
-`impl_op_interface!` macro that helps register verifiers of `Op` interfaces
+`#[op_interface_impl]` macro that helps register verifiers of `Op` interfaces
 into this map. The map is [Lazy](https://doc.rust-lang.org/stable/std/sync/struct.LazyLock.html)
 and hence is built on the first access, which involves sorting a list of dependence pairs,
 to arrive at the final order.
@@ -125,7 +125,7 @@ to arrive at the final order.
 ## Distributed updates of static tables
 
 In both the topics above, we maintain tables `TRAIT_CASTERS_MAP` and `OP_INTERFACE_VERIFIERS_MAP`
-that need to be updated at each application of `impl_op_interface!`, but all at compile time.
+that need to be updated at each application of `#[op_interface_impl]`, but all at compile time.
 
 The [linkme](https://docs.rs/linkme/latest/linkme/) crate allows us to declare
 a static array `distributed_slice` of const expressions, whose contents can be
