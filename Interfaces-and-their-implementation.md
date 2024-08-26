@@ -15,7 +15,7 @@ In `pliron`, we wrap around Rust traits to provide Interfaces. In the following 
 
 As an example, here's an Interface for `Op`s that always have exactly one region: 
 
-The [OneRegionInterface](https://github.com/vaivaswatha/pliron/blob/a1d971919e7cb79baac911b268f28848f2a886f5/src/builtin/op_interfaces.rs#L130).
+The [OneRegionInterface](https://github.com/vaivaswatha/pliron/blob/a1d971919e7cb79baac911b268f28848f2a886f5/src/builtin/op_interfaces.rs#L130):
 
 ```rust
 /// [Op]s that have exactly one region.
