@@ -23,39 +23,41 @@ The [OneRegionInterface](https://github.com/vaivaswatha/pliron/blob/a1d971919e7c
 </summary>
 
 ```rust
-decl_op_interface! {
-    /// [Op]s that have exactly one region.
-    OneRegionInterface {
-        /// Get the single region that this [Op] has.
-        fn get_region(&self, ctx: &Context) -> Ptr<Region> {
-            self.get_operation()
-                .deref(ctx)
-                .get_region(0)
-        }
+/// [Op]s that have exactly one region.
+#[op_interface]
+pub trait OneRegionInterface {
+    /// Get the single region that this [Op] has.
+    fn get_region(&self, ctx: &Context) -> Ptr<Region> {
+        self.get_operation().deref(ctx).get_region(0)
+    }
 
-        /// Checks that the operation has exactly one region.
-        fn verify(op: &dyn Op, ctx: &Context) -> Result<()>
-        where
-            Self: Sized,
-        {
-            let self_op = op.get_operation().deref(ctx);
-            if self_op.regions.len() != 1 {
-                return verify_err!(self_op.loc(), OneRegionVerifyErr(op.get_opid().to_string()));
-            }
-            Ok(())
+    /// Checks that the operation has exactly one region.
+    fn verify(op: &dyn Op, ctx: &Context) -> Result<()>
+    where
+        Self: Sized,
+    {
+        let self_op = op.get_operation().deref(ctx);
+        if self_op.regions.len() != 1 {
+            return verify_err!(self_op.loc(), OneRegionVerifyErr(op.get_opid().to_string()));
         }
+        Ok(())
     }
 }
 ```
 </details>
 
-Here, the `decl_op_interface!` macro effectively declares a Rust trait. It also allows specifying "super-interfaces", which translate to Rust's super-traits. If `IntX` is a super-interface of `IntY`, then, an `Op` implementing `IntY` must also implement `IntX`.
+Here, the `#[op_interface]` annotates the Rust trait as an `Op` Interface. Complementary to it, we also have an `#[op_interface_impl]` macro that helps an `Op` implement an interface.
 
-Complementary to `decl_op_interface!`, we also have an `impl_op_interface!` macro that helps an `Op` implement an interface, effectively implementing the background Rust trait.
+```
+#[op_interface_impl]
+impl MyOpInterface for MyOp {
+    fn gubbi(&self) { println!("gubbi"); }
+}
+```
 
-These two macros, in addition to declaring and implementing Rust traits, also enable the following additional functionality:
+These two macros enable the following additional functionality:
 1. Casting from a `dyn Op` to a `dyn Interface` object, thus enabling dynamic checking and use of interfaces.
-2. Automatic verification of Interface properties. For example, a verifier for the `OneRegionInterface` above must ensure that every `Op` that implements the interface must have exactly one region. These macros ensure that such an Interface verifier is automatically called when the verifier for the `Op` is called.
+2. Automatic verification of Interface properties. For example, a verifier for the `OneRegionInterface` above must ensure that every `Op` that implements the interface must have exactly one region. These macros ensure that such an Interface verifier is automatically called when the verifier for the `Op` is called. Also, if there are super-interfaces specified, the verifiers for those are called prior to calling the verifier for the Interface itself.
 
 We now go on to discuss how these two functionality work, in more detail.
 
