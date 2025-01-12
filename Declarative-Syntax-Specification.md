@@ -106,16 +106,22 @@ An instance of this with `upper = 42` and `lower = 7` prints `42/7`.
 The `#[format]` macro can derive `Format` for `enum`s as well, as long
 as all sub-elements have both `Printable` and `Parsable` derived.
 
-Currently, for `enum`s, the `#[format]` macro does not take a custom
-syntax specification argument and derives a canonical syntax for
-each variant. For example, for the below `enum`,
+For `enum`s, the `#[format]` macro does not take a custom
+syntax specification argument, although another `#[format]`, with
+a custom format string, can be specified for its individual variants.
 
 ```Rust
 #[format]
 enum Enum {
     A(TypePtr<IntegerType>),
     B { one: TypePtr<IntegerType>, two: IntWrapper },
+
     C,
+    #[format("`<` $upper `/` $lower `>`")]
+    Op {
+        upper: u64,
+        lower: u64,
+    },
 }
 ```
 
@@ -123,8 +129,7 @@ the printed values for each variant looks as below:
 * `A(builtin.int <si64>)`
 * `B{one=builtin.int <si64>,two={inner=builtin.int <si64>}}`
 * `C`
-
-Specifying a custom syntax for each variant is tracked [here](https://github.com/vaivaswatha/pliron/issues/45).
+* `Op<42/7>`
 
 ## `Attribute`s and `Type`s
 Since `pliron`'s `Attribute`s and `Type`s are Rust types (`struct`s and `enums`)
