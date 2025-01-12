@@ -124,7 +124,7 @@ the printed values for each variant looks as below:
 * `B{one=builtin.int <si64>,two={inner=builtin.int <si64>}}`
 * `C`
 
-Specifying a custom syntax for each variant is tracked [here](#45).
+Specifying a custom syntax for each variant is tracked [here](https://github.com/vaivaswatha/pliron/issues/45).
 
 ## `Attribute`s and `Type`s
 Since `pliron`'s `Attribute`s and `Type`s are Rust types (`struct`s and `enums`)
