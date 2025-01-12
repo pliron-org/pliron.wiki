@@ -33,7 +33,7 @@ While one can look at the generated printer and parser using
 [cargo-expand](https://github.com/dtolnay/cargo-expand), this one time,
 I provide the expansions below:
 
-<details open>
+<details>
   <summary>Generated `Printable` and `Parsable` for `U64Wrapper` </summary>
 
 ```Rust
