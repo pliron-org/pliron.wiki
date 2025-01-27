@@ -183,6 +183,13 @@ The format string specifies what comes after the opid.
    4. The "region" directive specifies that a region must be parsed. It takes
    one argument, which is an unnamed variable `$i` with `i` specifying
    `region[i]`.
+   5. The "attr" directive can be used to specify attribute on an `Op` when the attribute's
+      rust type is fixed at compile time. It takes two arguments, the first is the attribute name
+      and the second is the concrete rust type of the attribute. This second argument can be a
+      named variable `$Name` (with `Name` being in scope) or a literal string denoting the path
+      to a rust type (e.g. `` `::pliron::builtin::attributes::IntegerAttr` ``).
+      The advantage over specifying the attribute as a named variable is that the attribute-id
+      is not a part of the syntax here, allowing it to be more succinct.
 
 Examples:
 
