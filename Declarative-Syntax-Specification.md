@@ -16,8 +16,9 @@ for deriving the format of different IR entities via the `#[format]` macro.
 
 ## Rust `struct`s and tuples.
 With the assumption that every field of a struct (or a tuple) already has
-`trait Format: Printable + Parsable` implemented, the `#[format]` macro
-can be used on a Rust `struct` to automatically derive `Format` for it.
+traits `Printable` and `Parsable` implemented, the `#[format]` macro
+can be used on a Rust `struct` to automatically derive `Printable` and
+`Parsable` for it.
 
 ```Rust
 #[format]
@@ -120,8 +121,8 @@ Will print `"<42;1,2,3>"` when `a: Some(42)` and `b: vec![1, 2, 3]`.
 
 
 ## Rust `enum`s.
-The `#[format]` macro can derive `Format` for `enum`s as well, as long
-as all sub-elements have both `Printable` and `Parsable` derived.
+The `#[format]` macro can derive `Printable` and `Parsable` for `enum`s as well,
+as long as all sub-elements have both `Printable` and `Parsable` derived.
 
 For `enum`s, the `#[format]` macro does not take a custom
 syntax specification argument, although another `#[format]`, with
