@@ -102,6 +102,23 @@ struct IntDiv {
 
 An instance of this with `upper = 42` and `lower = 7` prints `42/7`.
 
+Struct (or tuple) fields that are `Option` or `Vec` types, with the
+inner type already implementing `Printable` and `Parsable` can have
+their syntax auto derived using the `opt` and `vec` directives.
+
+For example:
+
+```Rust
+#[format("`<` opt($a) `;` vec($b, Char(`,`)) `>`")]
+struct OptAndVec {
+   a: Option<u64>,
+   b: Vec<u64>,
+}
+```
+
+Will print `"<42;1,2,3>"` when `a: Some(42)` and `b: vec![1, 2, 3]`.
+
+
 ## Rust `enum`s.
 The `#[format]` macro can derive `Format` for `enum`s as well, as long
 as all sub-elements have both `Printable` and `Parsable` derived.
