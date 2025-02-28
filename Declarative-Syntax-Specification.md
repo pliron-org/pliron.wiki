@@ -208,7 +208,7 @@ The format string specifies what comes after the opid.
       to a rust type (e.g. `` `::pliron::builtin::attributes::IntegerAttr` ``).
       The advantage over specifying the attribute as a named variable is that the attribute-id
       is not a part of the syntax here, allowing it to be more succinct.
-   6. All available `#[format_op]` directives are [documented](https://docs.rs/pliron-derive/latest/pliron_derive/attr.format_op.html)
+   6. All available `#[format_op]` directives are [documented](https://docs.rs/pliron-derive/latest/pliron_derive/attr.format_op.html).
 
 Examples:
 
