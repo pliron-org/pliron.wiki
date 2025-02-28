@@ -208,6 +208,7 @@ The format string specifies what comes after the opid.
       to a rust type (e.g. `` `::pliron::builtin::attributes::IntegerAttr` ``).
       The advantage over specifying the attribute as a named variable is that the attribute-id
       is not a part of the syntax here, allowing it to be more succinct.
+   6. All available `#[format_op]` directives are [documented](https://docs.rs/pliron-derive/latest/pliron_derive/attr.format_op.html)
 
 Examples:
 
@@ -230,3 +231,10 @@ impl_verify_succ!(OneResultOneOperandOp);
 ```
 
 This looks like `res1 = test.one_result_one_operand res0 : builtin.int <si64>;`
+
+*Note*:
+  1. `pliron` also supports a [canonical (predefined) syntax](https://docs.rs/pliron/latest/pliron/macro.impl_canonical_syntax.html)
+ for `Op`s that can be specified, instead of via the above detailed methods. 
+  2. Lastly, For `Op`s with a complex syntax that cannot be expressed by the `#[format_op]`
+macro, and when the canonical syntax isn't pretty enough, one may manually implement
+`Printable` and `Parsable` for such `Op`s.
