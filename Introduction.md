@@ -99,10 +99,10 @@ At its current state, `pliron` only demonstrates that it is possible
 (and practical) to write an MLIR-like extensible compiler in Rust.
 There is plenty of work left to enable production use of `pliron`.
 
-1. Provide a proof-of-concept dialect for the cranelift IR.
-2. Complete the `LLVM` dialect.
-3. Support for [symbol tables](https://mlir.llvm.org/docs/SymbolsAndSymbolTables/).
-4. Generation of print and parse functions for operations, types and attributes based on a meta-language in derive macros. See [discussion](https://github.com/vaivaswatha/pliron/discussions/19) and a [possible syntax](https://github.com/vaivaswatha/pliron/pull/20/files#diff-968017a91e2a2220e533577f99e9978ea426e1fd9af6ef881349d233a7b857e0R65).
+1. [ :hourglass_flowing_sand: ] Provide a proof-of-concept dialect for the cranelift IR.
+2. [ :hourglass_flowing_sand: ] Complete the `LLVM` dialect.
+3. [ :heavy_check_mark: ] Support for [symbol tables](https://mlir.llvm.org/docs/SymbolsAndSymbolTables/).
+4. [ :heavy_check_mark: ] Generation of print and parse functions for operations, types and attributes based on a meta-language in derive macros. See [discussion](https://github.com/vaivaswatha/pliron/discussions/19) and a [possible syntax](https://github.com/vaivaswatha/pliron/pull/20/files#diff-968017a91e2a2220e533577f99e9978ea426e1fd9af6ef881349d233a7b857e0R65).
 5. Integrate suitable [APInt](https://github.com/vaivaswatha/pliron/issues/1) and `APFloat` libraries for numeric constants.
 
 and a whole lot more ...
