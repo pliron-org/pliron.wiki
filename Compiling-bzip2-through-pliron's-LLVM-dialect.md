@@ -21,7 +21,10 @@ in a non-optimized (`-O0`) build.
   * Intercept `clang`'s compilation of each `.c` file to generate an intermediate LLVM bitcode file, pass that through `llvm-opt`, and then compile the result down (using `clang` again) to their respective object files.
 * Just running `make` should now build `bzip2` and run its smoke tests, which must succeed.
 
-### The patch (`git apply Makefile.patch`):
+### The patch:
+
+    $git apply Makefile.patch
+
 ```
 diff --git a/Makefile b/Makefile
 index f8a1772..147e072 100644
