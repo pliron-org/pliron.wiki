@@ -24,7 +24,7 @@ in a non-optimized (`-O0`) build.
 ### The patch (`Makefile.patch`):
 
     cd bzip2-1.0.8
-    git apply Makefile.patch
+    patch < /path/to/Makefile.patch
 
 ```patch
 diff --git a/Makefile b/Makefile
