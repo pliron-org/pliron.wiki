@@ -21,10 +21,9 @@ in a non-optimized (`-O0`) build.
   * Intercept `clang`'s compilation of each `.c` file to generate an intermediate LLVM bitcode file, pass that through `llvm-opt`, and then compile the result down (using `clang` again) to their respective object files.
 * Just running `make` should now build `bzip2` and run its smoke tests, which must succeed.
 
-### The patch:
-```
+### The patch (`git apply Makefile.patch`):
 diff --git a/Makefile b/Makefile
-index f8a1772..eba562a 100644
+index f8a1772..147e072 100644
 --- a/Makefile
 +++ b/Makefile
 @@ -15,13 +15,13 @@
@@ -44,42 +43,45 @@ index f8a1772..eba562a 100644
  # Where you want it installed when you do 'make install'
  PREFIX=/usr/local
 @@ -109,29 +109,29 @@ install: bzip2 bzip2recover
-        echo ".so man1/bzdiff.1" > $(PREFIX)/man/man1/bzcmp.1
+ 	echo ".so man1/bzdiff.1" > $(PREFIX)/man/man1/bzcmp.1
  
  clean: 
--       rm -f *.o libbz2.a bzip2 bzip2recover \
-+       rm -f *.o *.bc *.ll libbz2.a bzip2 bzip2recover \
-        sample1.rb2 sample2.rb2 sample3.rb2 \
-        sample1.tst sample2.tst sample3.tst
+-	rm -f *.o libbz2.a bzip2 bzip2recover \
++	rm -f *.o *.bc *.ll libbz2.a bzip2 bzip2recover \
+ 	sample1.rb2 sample2.rb2 sample3.rb2 \
+ 	sample1.tst sample2.tst sample3.tst
  
  blocksort.o: blocksort.c
-        @cat words0
--       $(CC) $(CFLAGS) -c blocksort.c
-+       $(CC) $(CFLAGS) blocksort.c -c -emit-llvm -o blocksort.bc; llvm-opt -i blocksort.bc -o blocksort.opt.bc; $(CC) $(CFLAGS) -c blocksort.opt.bc -o blocksort.o
+ 	@cat words0
+-	$(CC) $(CFLAGS) -c blocksort.c
++	$(CC) $(CFLAGS) -c blocksort.c -emit-llvm -o blocksort.bc; llvm-opt -i blocksort.bc -o blocksort.opt.bc; $(CC) $(CFLAGS) -c blocksort.opt.bc -o blocksort.o
  huffman.o: huffman.c
--       $(CC) $(CFLAGS) -c huffman.c
-+       $(CC) $(CFLAGS) huffman.c -c -emit-llvm -o huffman.bc; llvm-opt -i huffman.bc -o huffman.opt.bc; $(CC) $(CFLAGS) -c huffman.opt.bc -o huffman.o
+-	$(CC) $(CFLAGS) -c huffman.c
++	$(CC) $(CFLAGS) -c huffman.c -emit-llvm -o huffman.bc; llvm-opt -i huffman.bc -o huffman.opt.bc; $(CC) $(CFLAGS) -c huffman.opt.bc -o huffman.o
  crctable.o: crctable.c
--       $(CC) $(CFLAGS) -c crctable.c
-+       $(CC) $(CFLAGS) crctable.c -c -emit-llvm -o crctable.bc; llvm-opt -i crctable.bc -o crctable.opt.bc; $(CC) $(CFLAGS) -c crctable.opt.bc -o crctable.o
+-	$(CC) $(CFLAGS) -c crctable.c
++	$(CC) $(CFLAGS) -c crctable.c -emit-llvm -o crctable.bc; llvm-opt -i crctable.bc -o crctable.opt.bc; $(CC) $(CFLAGS) -c crctable.opt.bc -o crctable.o
  randtable.o: randtable.c
--       $(CC) $(CFLAGS) -c randtable.c
-+       $(CC) $(CFLAGS) randtable.c -c -emit-llvm -o randtable.bc; llvm-opt -i randtable.bc -o randtable.opt.bc; $(CC) $(CFLAGS) -c randtable.opt.bc -o randtable.o
+-	$(CC) $(CFLAGS) -c randtable.c
++	$(CC) $(CFLAGS) -c randtable.c -emit-llvm -o randtable.bc; llvm-opt -i randtable.bc -o randtable.opt.bc; $(CC) $(CFLAGS) -c randtable.opt.bc -o randtable.o
  compress.o: compress.c
--       $(CC) $(CFLAGS) -c compress.c
-+       $(CC) $(CFLAGS) compress.c -c -emit-llvm -o compress.bc; llvm-opt -i compress.bc -o compress.opt.bc; $(CC) $(CFLAGS) -c compress.opt.bc -o compress.o
+-	$(CC) $(CFLAGS) -c compress.c
++	$(CC) $(CFLAGS) -c compress.c -emit-llvm -o compress.bc; llvm-opt -i compress.bc -o compress.opt.bc; $(CC) $(CFLAGS) -c compress.opt.bc -o compress.o
  decompress.o: decompress.c
--       $(CC) $(CFLAGS) -c decompress.c
-+       $(CC) $(CFLAGS) decompress.c -c -emit-llvm -o decompress.bc; llvm-opt -i decompress.bc -o decompress.opt.bc; $(CC) $(CFLAGS) -c decompress.opt.bc -o decompress.o
+-	$(CC) $(CFLAGS) -c decompress.c
++	$(CC) $(CFLAGS) -c decompress.c -emit-llvm -o decompress.bc; llvm-opt -i decompress.bc -o decompress.opt.bc; $(CC) $(CFLAGS) -c decompress.opt.bc -o decompress.o
  bzlib.o: bzlib.c
--       $(CC) $(CFLAGS) -c bzlib.c
-+       $(CC) $(CFLAGS) bzlib.c -c -emit-llvm -o bzlib.bc; llvm-opt -i bzlib.bc -o bzlib.opt.bc; $(CC) $(CFLAGS) -c bzlib.opt.bc -o bzlib.o
+-	$(CC) $(CFLAGS) -c bzlib.c
++	$(CC) $(CFLAGS) -c bzlib.c -emit-llvm -o bzlib.bc; llvm-opt -i bzlib.bc -o bzlib.opt.bc; $(CC) $(CFLAGS) -c bzlib.opt.bc -o bzlib.o
  bzip2.o: bzip2.c
--       $(CC) $(CFLAGS) -c bzip2.c
-+       $(CC) $(CFLAGS) bzip2.c -c -emit-llvm -o bzip2.bc; llvm-opt -i bzip2.bc -o bzip2.opt.bc; $(CC) $(CFLAGS) -c bzip2.opt.bc -o bzip2.o
+-	$(CC) $(CFLAGS) -c bzip2.c
++	$(CC) $(CFLAGS) -c bzip2.c -emit-llvm -o bzip2.bc; llvm-opt -i bzip2.bc -o bzip2.opt.bc; $(CC) $(CFLAGS) -c bzip2.opt.bc -o bzip2.o
  bzip2recover.o: bzip2recover.c
--       $(CC) $(CFLAGS) -c bzip2recover.c
-+       $(CC) $(CFLAGS) bzip2recover.c -c -emit-llvm -o bzip2recover.bc; llvm-opt -i bzip2recover.bc -o bzip2recover.opt.bc; $(CC) $(CFLAGS) -c bzip2recover.opt.bc -o bzip2recover.o
+-	$(CC) $(CFLAGS) -c bzip2recover.c
++	$(CC) $(CFLAGS) -c bzip2recover.c -emit-llvm -o bzip2recover.bc; llvm-opt -i bzip2recover.bc -o bzip2recover.opt.bc; $(CC) $(CFLAGS) -c bzip2recover.opt.bc -o bzip2recover.o
+ 
+ 
+ distclean: clean
 ```
 
 
