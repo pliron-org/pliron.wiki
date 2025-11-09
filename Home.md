@@ -5,3 +5,4 @@ Welcome to the `pliron` wiki!
 * [Comparison with other Compiler Frameworks](Comparison-with-other-compiler-frameworks)
 * [Interfaces and their implementation](Interfaces-and-their-implementation)
 * [Declarative Syntax Specification](Declarative-Syntax-Specification)
+* [Compiling `bzip2` through `pliron`'s LLVM Dialect](Compiling-%60bzip2%60-through-pliron's-LLVM-dialect)
