@@ -17,7 +17,7 @@
 * Make sure that `llvm-opt` just built above is in `$PATH`.
 * Download [bzip2](https://sourceware.org/pub/bzip2/bzip2-1.0.8.tar.gz) and extract it.
 * Apply the patch below, which does essentially the following two changes:
-  * Use `-O0` instead of `-O2`, with `clang` set as the compiler. Set `CC` as per your `clang` version.
+  * Use `-O0` (or `-O2` as per need), with `clang` set as the compiler. Set `CC` as per your `clang` version.
   * Intercept `clang`'s compilation of each `.c` file to generate an intermediate LLVM bitcode file, pass that through `llvm-opt`, and then compile the result down (using `clang` again) to their respective object files.
 * Just running `make` should now build `bzip2` and run its smoke tests, which must succeed.
 
