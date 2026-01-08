@@ -92,7 +92,7 @@ Finally, and obviously, the static memory safety guarantees of Rust are lost whe
 
 ## Current Status
 
-In it's current state `pliron` is a compiler infrastructure and not yet a useful compiler. In other words, the tools and data-structures to represent an IR (or multiple dialects of them) are mostly there, but there are no useful algorithms (analyses / optimizations) implemented yet. We have a proof-of-concept [LLVM-IR dialect](pliron-llvm/README.md) that is capable of representing a simple fibonacci program.
+In it's current state `pliron` is a compiler infrastructure and can already be used as such. It isn't yet a useful compiler. In other words, the tools and data-structures to represent an IR (or multiple dialects of them) are mostly there, but there are no useful algorithms (analyses / optimizations) implemented yet. We have an [LLVM-IR dialect](pliron-llvm/README.md), that is mostly (but not fully) complete.
 
 ## What next?
 At its current state, `pliron` only demonstrates that it is possible
