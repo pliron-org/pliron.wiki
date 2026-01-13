@@ -119,8 +119,8 @@ verifiers. So when an `Op` needs to be verified, each verifier for that `Op`
 in this list is called, in order. This is again made convenient by the 
 `#[op_interface_impl]` macro that helps register verifiers of `Op` interfaces
 into this map. The map is [Lazy](https://doc.rust-lang.org/stable/std/sync/struct.LazyLock.html)
-and hence is built on the first access, which involves sorting a list of dependence pairs,
-to arrive at the final order.
+and hence is built on the first access, to arrive at the final sorted list of
+interface verifiers for an `Op`.
 
 ## Distributed updates of static tables
 
