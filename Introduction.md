@@ -90,22 +90,5 @@ In other words, the C-API is designed to interact with the compiler, not to exte
 
 Finally, and obviously, the static memory safety guarantees of Rust are lost when interacting with a C++ library, limiting it to outside the Rust wrappers. A natively written framework guarantees memory safety.
 
-## Current Status
-
-In it's current state `pliron` is a compiler infrastructure and can already be used as such. It isn't yet a useful compiler. In other words, the tools and data-structures to represent an IR (or multiple dialects of them) are mostly there, but there are no useful algorithms (analyses / optimizations) implemented yet. We have an [LLVM-IR dialect](pliron-llvm/README.md), that is mostly (but not fully) complete.
-
-## What next?
-At its current state, `pliron` only demonstrates that it is possible
-(and practical) to write an MLIR-like extensible compiler in Rust.
-There is plenty of work left to enable production use of `pliron`.
-
-1. [ :hourglass_flowing_sand: ] Provide a proof-of-concept dialect for the cranelift IR.
-2. [ :hourglass_flowing_sand: ] Complete the `LLVM` dialect.
-3. [ :heavy_check_mark: ] Support for [symbol tables](https://mlir.llvm.org/docs/SymbolsAndSymbolTables/).
-4. [ :heavy_check_mark: ] Generation of print and parse functions for operations, types and attributes based on a meta-language in derive macros. See [discussion](https://github.com/vaivaswatha/pliron/discussions/19) and a [possible syntax](https://github.com/vaivaswatha/pliron/pull/20/files#diff-968017a91e2a2220e533577f99e9978ea426e1fd9af6ef881349d233a7b857e0R65).
-5. [ :heavy_check_mark: ]Integrate suitable [APInt](https://github.com/vaivaswatha/pliron/issues/1) and `APFloat` libraries for numeric constants.
-
-and a whole lot more ...
-
 ## Further reading:
 1. A [comparison](Comparison-with-other-compiler-frameworks) of `pliron` with other compiler frameworks
