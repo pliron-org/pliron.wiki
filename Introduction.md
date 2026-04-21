@@ -7,12 +7,14 @@ Pliron is an extensible compiler framework in Rust. The design and ideas are mos
 A "hello world" IR in `pliron`, when printed, looks like this:
 
 ```mlir
-builtin.module @bar {
-  ^block_1v1():
-    builtin.func @foo: builtin.function<() -> (builtin.int<si64>)> {
-      ^entry_block_2v1():
-        c0_op_3v1_res0 = test.constant builtin.integer <0x0: builtin.int<si64>>;
-        test.return c0_op_3v1_res0
+builtin.module @bar 
+{
+  ^block1v1():
+    builtin.func @foo: builtin.function <()->(builtin.integer si64)> 
+    {
+      ^entry_block2v1():
+        c0_op3v1_res0 = test.constant builtin.integer <0: si64>;
+        test.return c0_op3v1_res0
     }
 }
 ```
