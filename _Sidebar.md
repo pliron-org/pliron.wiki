@@ -9,3 +9,9 @@
 * [Declarative Syntax Specification](Declarative-Syntax-Specification)
 * [Compiling `bzip2` through `pliron`'s LLVM Dialect](Compiling-bzip2-through-pliron's-LLVM-dialect)
 </details>
+
+<details>
+<summary>Wiki Notes</summary>
+
+* [Release Checklist](Release-Checklist)
+</details>
