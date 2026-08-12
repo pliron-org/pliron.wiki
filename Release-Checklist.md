@@ -3,8 +3,8 @@
 Ensure `cargo-release` is installed. (To install it, run `cargo install cargo-release`)
 
 ## Version Bump
- - `cargo release version minor`: This is for bumping the minor version and updating all intra-workspace dependencies to the new version. For example `pliron` should depend on the new version of `pliron-derive`, `pliron-llvm` should depend on the new version of `pliron` etc. This command will only show what will happen, but will not make any changes. It's a dry run.
- - `cargo release version minor --execute`: Actually make the changes as seen in the previous step.
+ - `cargo release version minor --workspace`: This is for bumping the minor version and updating all intra-workspace dependencies to the new version. For example `pliron` should depend on the new version of `pliron-derive`, `pliron-llvm` should depend on the new version of `pliron` etc. This command will only show what will happen, but will not make any changes. It's a dry run.
+ - `cargo release version minor --workspace --execute`: Actually make the changes as seen in the previous step.
  - `git diff`: Validate all changes
  - `git commit -m "Bump version to v<VERSION>"`
 
