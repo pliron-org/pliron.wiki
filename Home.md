@@ -6,3 +6,6 @@ Welcome to the `pliron` wiki!
 * [Interfaces and their implementation](Interfaces-and-their-implementation)
 * [Declarative Syntax Specification](Declarative-Syntax-Specification)
 * [Compiling `bzip2` through `pliron`'s LLVM Dialect](Compiling-bzip2-through-pliron's-LLVM-dialect)
+
+## Wiki Notes
+* [Release Checklist](Release-Checklist)
