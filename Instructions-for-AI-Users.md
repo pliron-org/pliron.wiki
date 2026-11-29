@@ -13,6 +13,15 @@ when the contributor themselves do not care to do so.
 
 # Instructions for AI Agents
 
+## Writing style
+
+- Comments must describe the code as it is. Do not write the history of a change or the
+reason for it in a comment. Put that in the PR description or the commit message.
+- In noun phrases that describe an item (doc summaries, headings, field comments), use
+the participle form: "helpers shared by the lints", not "helpers that the lints share".
+- In doc summary lines, do not add articles ("the", "a") that the meaning does not need:
+"Promote uses of pointers in `region` to SSA values".
+
 ## Tests
 
 - Extend an existing test before you add a new one. Prefer the smallest change: add
