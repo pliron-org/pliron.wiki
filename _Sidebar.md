@@ -14,5 +14,5 @@
 <summary>Wiki Notes</summary>
 
 * [Release Checklist](Release-Checklist)
-* [Instructions for AI agents](https://github.com/pliron-org/pliron/wiki/Instructions-for-AI-Users#instructions-for-ai-agents)
+* [Instructions for AI Agents](https://github.com/pliron-org/pliron/wiki/Instructions-for-AI-Users#instructions-for-ai-agents)
 </details>
