@@ -2,7 +2,7 @@
 AI Agents tend to write verbose and hard-to-read comments.
 They also do not, many a times, re-use code, and instead
 just write new code (because its cheap). This makes it very
-irritating to review AI code. So I'll add instructions that
+painful to review AI code. So here are some instructions that
 you can point your AI agent to to avoid some common patterns
 that I've noticed in AI based contributions.
 
