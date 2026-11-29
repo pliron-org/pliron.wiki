@@ -11,6 +11,8 @@ And as already mentioned in pliron's AI policty,
 a PR. It is overwhelming to review and correct/simplify AI generated code
 when the contributor themselves do not care to do so. 
 
+# Instructions for AI Agents
+
 ## Tests
 
 - Extend an existing test before you add a new one. Prefer the smallest change: add
