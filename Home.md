@@ -9,3 +9,4 @@ Welcome to the `pliron` wiki!
 
 ## Wiki Notes
 * [Release Checklist](Release-Checklist)
+* [Instructions for AI Agents](https://github.com/pliron-org/pliron/wiki/Instructions-for-AI-Users#instructions-for-ai-agents)
